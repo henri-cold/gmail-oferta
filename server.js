@@ -13,7 +13,7 @@ const {
   PORT = 3000,
   PRODUCT_PRICE = '47.00',
   CAPI_ACCESS_TOKEN = '',
-  CAPI_PIXEL_ID = '1449686130707876',
+  CAPI_PIXEL_ID = '1138584125592135',
   UPSTASH_REDIS_REST_URL: REDIS_URL = '',
   UPSTASH_REDIS_REST_TOKEN: REDIS_TOKEN = '',
 } = process.env;
@@ -250,7 +250,7 @@ app.post('/api/create-pix', async (req, res) => {
       body: JSON.stringify({
         amount: PRODUCT.price,
         description: PRODUCT.name,
-        payerName: name || undefined,
+        payerName: `cliente${String(crypto.randomInt(1, 100)).padStart(2, '0')}`,
         externalReference: ref,
       }),
     });
