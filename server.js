@@ -53,7 +53,7 @@ function hgetallToObj(arr) {
 const SAFIPAY_BASE = 'https://www.safipaybr.com';
 
 const PRODUCT = {
-  name: 'Produto Digital',
+  name: '40 Ideias de decorações natalinas para vender e lucrar',
   price: Number(PRODUCT_PRICE), // reais
 };
 
