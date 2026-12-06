@@ -3,6 +3,7 @@ import express from 'express';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import QRCode from 'qrcode';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -293,11 +294,21 @@ app.post('/api/create-pix', async (req, res) => {
       ['EXPIRE', `order:${d.transactionId}`, '86400'],
     ]).catch(() => {});
 
+    let qrCodeBase64 = d.qrCodeBase64 || null;
+    if (!qrCodeBase64 && d.copyPaste) {
+      try {
+        const buf = await QRCode.toBuffer(d.copyPaste, { type: 'png', width: 300, margin: 2 });
+        qrCodeBase64 = buf.toString('base64');
+      } catch (qrErr) {
+        console.warn('[pix-create] falha ao gerar QR Code local:', qrErr.message);
+      }
+    }
+
     // Nunca devolvemos credenciais ao front. Só o necessário para mostrar o Pix.
     res.json({
       transactionId: d.transactionId,
       amount: d.amount,
-      qrCodeBase64: d.qrCodeBase64 || null,
+      qrCodeBase64,
       copyPaste: d.copyPaste || null,
       paymentLink: d.paymentLink || null,
       expiresAt: d.expiresAt || null,
