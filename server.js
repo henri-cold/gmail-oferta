@@ -479,6 +479,12 @@ app.get('/index3', (_req, res) => {
 app.get('/checkout', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'checkout.html'));
 });
+app.get('/confirmado', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'confirmado.html'));
+});
+app.get('/public/confirmado.html', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'confirmado.html'));
+});
 app.get('/itau', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'itau.html'));
 });
